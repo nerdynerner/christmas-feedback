@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="How was the party?">
+<meta property="og:description" content="Share your feedback on the 2026 Akwa Ibom State Association of Edmonton Christmas Celebration.">
+<title>Christmas Celebration feedback</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f4d32;--orange:#c8642a;--cream:#fbf6ec;--ink:#1f2b25;--rust:#a94f1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 Figtree,Arial,sans-serif}
+h1,h2,legend,.q{font-family:Righteous,Figtree,sans-serif;font-weight:400}
+header{position:relative;overflow:hidden;background:var(--green);color:var(--cream);border-bottom:12px solid var(--orange)}
+.in{max-width:680px;margin:0 auto;padding:0 20px}
+header .in{padding-top:52px;padding-bottom:56px}
+h1{margin:0 0 16px;font-size:clamp(38px,10vw,60px);line-height:1.04;color:#f0935a}
+header p{margin:0 0 10px;max-width:27em}
+header svg{position:absolute;right:-10px;bottom:-6px;height:94%;opacity:.2}
+fieldset,.block{border:0;margin:0;padding:34px 0 0}
+legend,.q{display:block;margin:0;padding:0;font-size:23px;line-height:1.2;color:var(--green)}
+legend{float:left;width:100%}legend+*{clear:both}
+.hint{margin:4px 0 0;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:46px;padding:8px 18px;border:2px solid var(--green);border-radius:24px;background:#fff;font-weight:600}
+.opts input:checked+span{background:var(--green);color:#fff}
+input:focus-visible+span,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+fieldset .opts{padding-top:14px;margin-top:0}
+.row{padding-top:18px}.row b{display:block}.row .opts{margin-top:8px;gap:8px}
+.row .opts label{flex:1}.row .opts span{justify-content:center;text-align:center;padding:8px 4px;font-size:16px;white-space:nowrap}
+input.t{display:block;width:100%;min-height:52px;margin-top:14px;padding:10px 14px;border:2px solid var(--green);border-radius:14px;background:#fff;color:inherit;font:inherit}
+input.t:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+textarea{display:block;width:100%;min-height:112px;margin-top:14px;padding:14px;border:2px solid var(--green);border-radius:14px;background:#fff;color:inherit;font:inherit;resize:vertical}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:12px 20px;border:2px solid var(--rust);border-radius:28px;background:var(--rust);color:#fff;font:700 18px/1.2 Figtree,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn[disabled]{opacity:.6}.btn.alt{background:transparent;color:var(--rust)}
+#msg{min-height:26px;margin:14px 0;font-weight:600;color:#9c2b12}
+.end{padding:34px 0 70px}
+#done{padding:48px 20px 80px}#done h2{margin:0 0 12px;font-size:34px;line-height:1.1;color:var(--green)}
+#done h3{margin:34px 0 4px;font-size:20px}#done .btn{margin-top:14px}
+#copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:24px;padding:18px;border-radius:14px;background:#fff;font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 200 260" fill="none" stroke="#f0935a" stroke-linecap="round" aria-hidden="true"><path stroke-width="9" d="M112 92c10 60 4 120-8 176"/><path stroke-width="11" d="M112 90C92 60 58 56 34 78M112 90C84 78 52 92 42 122M112 90C98 104 86 126 88 152M112 90C104 58 82 34 54 32M112 90C116 56 138 36 166 40M112 90C138 66 172 72 188 96M112 90C140 84 166 104 170 134M112 90C128 104 138 126 134 150"/></svg>
+<div class="in">
+<h1>How was the party?</h1>
+<p>Thank you for celebrating Christmas with the Akwa Ibom State Association of Edmonton. Tell us what you enjoyed and what we should do better next year.</p>
+<p><strong>It takes about two minutes.</strong></p>
+</div>
+</header>
+<main>
+<form id="f" class="in" novalidate>
+<fieldset><legend>How was the evening overall?</legend><div class="opts" data-r="overall" data-o="Loved it|It was good|It was okay|Not for me"></div></fieldset>
+<fieldset><legend>What did you enjoy most?</legend><p class="hint">Pick as many as you like.</p><div class="opts" data-c="enjoyed" data-o="Dinner|Musical performance|Santa's gifts for the children|Family portraits|Graduate recognition|Ekombi dance|Open dancing|Seeing everyone"></div></fieldset>
+<div class="block"><h2 class="q" style="margin:0">How did we do on each of these?</h2><p class="hint">Skip anything that doesn't apply to you.</p><div id="rows"></div></div>
+<div class="block"><label class="q" for="better">What could we do better?</label><textarea id="better" maxlength="3000"></textarea></div>
+<div class="block"><label class="q" for="next">What would you like to see next year?</label><textarea id="next" maxlength="3000"></textarea></div>
+<fieldset><legend>Would you come again?</legend><div class="opts" data-r="again" data-o="Yes|Maybe|No"></div></fieldset>
+<div class="block"><label class="q" for="email">What is your email to get a copy of your response?</label><p class="hint" id="eh">Required (your email won't be shared with the executive team)</p><input class="t" id="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="eh"></div>
+<div class="end"><p id="msg" role="alert"></p><button class="btn" id="send">Send my feedback</button></div>
+</form>
+<section id="done" class="in" hidden tabindex="-1">
+<h2>Sésòñghò, thank you!</h2>
+<p>Your feedback has been sent to the planning committee.</p>
+<p id="sent"></p>
+<button class="btn alt" id="cp" type="button">Copy my answers</button>
+<div id="copy"></div>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const SAVE='https://script.google.com/macros/s/AKfycby6ZkiyHqTwpnFyE7bGrgVAJDp1OuMP-FKvjrnRBIQZ71lUqGAoGqP3SumtW8Cbeumsmg/exec';
+const AREAS=[["food","Food"],["venue","Venue"],["program","Program and timing"],["sound","Music and sound"],["children","Children's activities"],["welcome","Welcome and check-in"]];
+$('rows').innerHTML=AREAS.map(([k,t])=>`<div class="row" role="radiogroup" aria-label="${t}"><b>${t}</b><div class="opts" data-r="${k}" data-o="Great|Okay|Needs work"></div></div>`).join('');
+document.querySelectorAll('.opts').forEach(d=>{const n=d.dataset.r||d.dataset.c,t=d.dataset.r?'radio':'checkbox';
+d.innerHTML=d.dataset.o.split('|').map(o=>`<label><input type="${t}" name="${n}" value="${o}"><span>${o}</span></label>`).join('')});
+const one=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'';
+const read=()=>{const a={email:$('email').value.trim(),overall:one('overall'),enjoyed:[...document.querySelectorAll('input[name=enjoyed]:checked')].map(e=>e.value).join(', '),again:one('again'),better:$('better').value.trim(),next:$('next').value.trim()};
+AREAS.forEach(([k])=>a[k]=one(k));return a};
+const text=a=>[["How was the evening overall?",a.overall],["What did you enjoy most?",a.enjoyed],...AREAS.map(([k,t])=>[t,a[k]]),["What could we do better?",a.better],["What would you like to see next year?",a.next],["Would you come again?",a.again]].filter(x=>x[1]).map(x=>x[0]+'\n'+x[1]).join('\n\n');
+const finish=(a,r)=>{const t=text(a);$('copy').textContent=t;
+$('sent').textContent=r&&r.emailed?'We sent a copy to '+a.email+'. Check your spam folder if you don\'t see it.':'We saved your feedback but couldn\'t email your copy. You can copy your answers here instead.';
+$('f').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView()};
+$('f').addEventListener('submit',e=>{e.preventDefault();const a=read();
+if(!text(a)){$('msg').textContent='Please answer at least one question first.';return}
+if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(a.email)){$('msg').textContent='Please enter a valid email so we can send your copy.';$('email').focus();return}
+$('msg').textContent='';$('send').disabled=true;$('send').textContent='Sending';
+const fail=()=>{$('send').disabled=false;$('send').textContent='Send my feedback';$('msg').textContent="That didn't go through. Your answers are still here, so please try again."};
+fetch(SAVE,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;finish(a,r)}).catch(fail)});
+$('cp').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText($('copy').textContent);ok=true}catch(e){const r=document.createRange();r.selectNodeContents($('copy'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(_){}}
+$('cp').textContent=ok?'Copied':'Press and hold the answers below to copy'});
+}
+</script>
+</body>
+</html>
