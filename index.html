@@ -62,7 +62,7 @@ textarea{display:block;width:100%;min-height:112px;margin-top:14px;padding:14px;
 <div class="block"><label class="q" for="better">What could we do better?</label><textarea id="better" maxlength="3000"></textarea></div>
 <div class="block"><label class="q" for="next">What would you like to see next year?</label><textarea id="next" maxlength="3000"></textarea></div>
 <fieldset><legend>Would you come again?</legend><div class="opts" data-r="again" data-o="Yes|Maybe|No"></div></fieldset>
-<div class="block"><label class="q" for="email">What is your email to get a copy of your response?</label><p class="hint" id="eh">Required (your email won't be shared with the executive team)</p><input class="t" id="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="eh"></div>
+<div class="block"><label class="q" for="email">What is your email to get a copy of your response?</label><p class="hint" id="eh">(your email won't be shared with the executive team)</p><input class="t" id="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="eh"></div>
 <div class="end"><p id="msg" role="alert"></p><button class="btn" id="send">Send my feedback</button></div>
 </form>
 <section id="done" class="in" hidden tabindex="-1">
@@ -90,7 +90,7 @@ $('sent').textContent=r&&r.emailed?'We sent a copy to '+a.email+'. Check your sp
 $('f').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView()};
 $('f').addEventListener('submit',e=>{e.preventDefault();const a=read();
 if(!text(a)){$('msg').textContent='Please answer at least one question first.';return}
-if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(a.email)){$('msg').textContent='Please enter a valid email so we can send your copy.';$('email').focus();return}
+if(!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(a.email)){$('msg').textContent='Please fill in your email before you send this.';$('email').focus();return}
 $('msg').textContent='';$('send').disabled=true;$('send').textContent='Sending';
 const fail=()=>{$('send').disabled=false;$('send').textContent='Send my feedback';$('msg').textContent="That didn't go through. Your answers are still here, so please try again."};
 fetch(SAVE,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;finish(a,r)}).catch(fail)});
